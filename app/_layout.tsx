@@ -6,10 +6,12 @@ export default function Layout() {
         <Tabs
             screenOptions={{
                 headerShown: false,
+                
                 tabBarStyle: {
                     backgroundColor: '#262323',
                     paddingTop: 8,
                     paddingBottom: 8,
+                    borderTopWidth: 0  // removes the top divider
                 },
                 tabBarActiveTintColor: '#000000',
                 tabBarInactiveTintColor: '#696363',
