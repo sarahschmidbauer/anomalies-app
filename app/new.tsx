@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ScreenHeader from '../components/screenheader';
 import InputField from '../components/inputfield';
 import PrimaryButton from '../components/primarybutton'
+import AppScreen from '../components/appscreen'
 
 export default function NewRoute() {
 
@@ -10,7 +11,7 @@ export default function NewRoute() {
   const [description, setDescription] = useState('')
 
   return (
-    <View style={styles.screenBlock}>
+    <AppScreen>
      <ScreenHeader 
       line1='CREATE A REPORT'
       line2='New Anomaly'
@@ -40,7 +41,7 @@ export default function NewRoute() {
     title= 'Save Anomaly'
     />
     </View>
-    </View>
+    </AppScreen>
   );
 }
 

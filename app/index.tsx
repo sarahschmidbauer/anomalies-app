@@ -1,14 +1,13 @@
 import { StyleSheet, Text, View, Image } from 'react-native';
 import ScreenHeader from '../components/screenheader';
+import AppScreen from '../components/appscreen'
 
 export default function IndexRoute() {
   return (
-    <View style={styles.screenBlock}>
-      <View>
+    <AppScreen>
         <Image style={styles.imageBlock}
           source={require('../photos/pexels-cottonbro-7169857.jpg')}
         />
-      </View>
 
       <View style={styles.copyBlock}>
         <ScreenHeader
@@ -22,7 +21,7 @@ export default function IndexRoute() {
           one place.
         </Text>
       </View>
-    </View>
+    </AppScreen>
   );
 }
 
