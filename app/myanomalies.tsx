@@ -1,6 +1,7 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { StyleSheet, ScrollView } from 'react-native';
 import ScreenHeader from '../components/screenheader';
 import AppScreen from '../components/appscreen'
+import AnomalyListItem from '../components/anomalylistitem';
 
 export default function MyAnomaliesRoute() {
   return (
@@ -10,17 +11,21 @@ export default function MyAnomaliesRoute() {
       line2= 'My Anomalies'
       line1Color='#3cad6d'
       />
+    <ScrollView contentContainerStyle={styles.listcontainer}>
+      <AnomalyListItem
+      name= 'Mission Section 31'
+      description= 'A very complicated mission'
+      imageuri = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/1280px-GoldenGateBridge-001.jpg'
+      date ='31.03.2026'
+    />
+    </ScrollView>
     </AppScreen>
   );
 }
 
 
 const styles = StyleSheet.create({
-  screenBlock: {
-    flex: 1,
-    backgroundColor: '#0f0f0f',
-    gap: 15,
-    padding: 16,
-    paddingTop: 60,
-  }
+    listcontainer: {
+        gap: 20,
+    },
   });
