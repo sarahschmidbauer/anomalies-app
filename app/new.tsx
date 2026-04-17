@@ -39,6 +39,7 @@ export default function NewRoute() {
     <PrimaryButton 
     onPress={() => {}}
     title= 'Save Anomaly'
+    color= '#e06b0b'
     />
     </View>
     </AppScreen>

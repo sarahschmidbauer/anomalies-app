@@ -3,15 +3,17 @@ import { StyleSheet, Text, Pressable} from 'react-native';
 type PrimaryButtonProps = {
   onPress: () => void
   title: string
+  color: string
 };
 
 
 export default function PrimaryButton({
   onPress,
-  title
+  title,
+  color
 }: PrimaryButtonProps) {
   return (
-    <Pressable style={styles.button} onPress={onPress}>
+    <Pressable style={[styles.button, {backgroundColor: color}]} onPress={onPress}>
       <Text style={styles.title}>{title}</Text>
     </Pressable>
   );
@@ -20,7 +22,6 @@ export default function PrimaryButton({
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: '#f95b06',
     borderRadius: 12,
     padding: 16
   },
