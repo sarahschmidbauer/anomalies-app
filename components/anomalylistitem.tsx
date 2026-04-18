@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, Image} from 'react-native';
 type AnomalyListItemProps = {
   name: string,
   description: string,
-  imageuri: string
+  imageuri: string 
   date: string
 };
 

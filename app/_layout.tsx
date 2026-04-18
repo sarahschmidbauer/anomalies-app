@@ -1,8 +1,10 @@
 import { Tabs } from 'expo-router';
 import { Entypo, EvilIcons, Ionicons, SimpleLineIcons } from '@expo/vector-icons';
+import { AnomalyProvider } from '../context/AnomalyContext';
 
 export default function Layout() {
     return (
+        <AnomalyProvider>
         <Tabs
             screenOptions={{
                 headerShown: false,
@@ -56,6 +58,7 @@ export default function Layout() {
                 }}
             />
         </Tabs>
+        </AnomalyProvider>
     );
 }
 
