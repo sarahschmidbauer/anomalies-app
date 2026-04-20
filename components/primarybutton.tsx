@@ -13,7 +13,14 @@ export default function PrimaryButton({
   color
 }: PrimaryButtonProps) {
   return (
-    <Pressable style={[styles.button, {backgroundColor: color}]} onPress={onPress}>
+    <Pressable 
+      style={({ pressed }) => [
+      styles.button, 
+      { backgroundColor: color },
+      pressed && { opacity: 0.7 }  // wenn gedrückt -> dunkler
+    ]} 
+    onPress={onPress}
+    >
       <Text style={styles.title}>{title}</Text>
     </Pressable>
   );

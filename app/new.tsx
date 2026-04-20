@@ -1,16 +1,21 @@
-import { StyleSheet, Text, View, Image, Pressable} from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable, Keyboard} from 'react-native';
 import { useState } from 'react';
 import ScreenHeader from '../components/screenheader';
 import InputField from '../components/inputfield';
 import PrimaryButton from '../components/primarybutton'
 import AppScreen from '../components/appscreen';
 import * as ImagePicker from 'expo-image-picker';
+import { useAnomaly } from '../context/AnomalyContext';
+
+
 
 export default function NewRoute() {
-i
+
   const [imageUri, setImageUri] = useState<string | null>(null)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
+  const {addAnomaly} = useAnomaly() 
+  
 
   // function to open image gallery and set imageUri
   async function pickImage() { // async/await -> app does not freeze while waiting for user to pick an image
@@ -25,7 +30,27 @@ i
     }
   }
 
+  // function to save anomaly to context and then clear screen
+  function handleSave() {
+    if (!name) return          
+    if (!description) return    
+    if (!imageUri) return       // do not save if image/description/image is empty
+    addAnomaly({
+      id: Date.now().toString(), // unique id from timestamp
+      name,
+      description,
+      imageUri,
+      date: new Date().toISOString(), // save current date and time as string
+    });
+    // clear form after saving
+    setName('');
+    setDescription('');
+    setImageUri(null);
+  }
+
+
   return (
+    <Pressable onPress={Keyboard.dismiss} style={{ flex: 1 }}>
     <AppScreen>
      <ScreenHeader 
       line1='CREATE A REPORT'
@@ -61,23 +86,18 @@ i
       </Pressable>
 
     <PrimaryButton 
-    onPress={() => {}}
+    onPress={handleSave}
     title= 'Save Anomaly'
     color= '#e06b0b'
     />
+
     </View>
     </AppScreen>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  screenBlock: {
-    flex: 1,
-    backgroundColor: '#0f0f0f',
-    gap: 15,
-    padding: 16,
-    paddingTop: 60,
-  },
   textBlock: {
     fontSize: 12,
     fontWeight: '700',
