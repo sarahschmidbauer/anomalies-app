@@ -2,8 +2,11 @@ import { StyleSheet, ScrollView } from 'react-native';
 import ScreenHeader from '../components/screenheader';
 import AppScreen from '../components/appscreen'
 import AnomalyListItem from '../components/anomalylistitem';
+import { useAnomaly } from '../context/AnomalyContext';
 
 export default function MyAnomaliesRoute() {
+  const {anomalies} = useAnomaly();
+
   return (
     <AppScreen>
       <ScreenHeader
@@ -12,12 +15,16 @@ export default function MyAnomaliesRoute() {
       line1Color='#3cad6d'
       />
     <ScrollView contentContainerStyle={styles.listcontainer}>
+      // map through anomalies list and render an AnomalyListItem for each anomaly
+      {anomalies.map(item => (
       <AnomalyListItem
-      name= 'Mission Section 31'
-      description= 'A very complicated mission'
-      imageuri = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/1280px-GoldenGateBridge-001.jpg'
-      date ='31.03.2026'
+      key = {item.id}
+      name= {item.name}
+      description= {item.description}
+      imageuri = {item.imageUri}
+      date = {item.date}
     />
+      ))}
     </ScrollView>
     </AppScreen>
   );

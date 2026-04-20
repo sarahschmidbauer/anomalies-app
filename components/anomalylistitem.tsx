@@ -22,7 +22,17 @@ export default function AnomalyListItem({
       <View style={styles.textBlock}>
     <Text style={[styles.name]}>{name}</Text>
     <Text style={[styles.description]}>{description}</Text>
-    <Text style={[styles.date]}>{date}</Text>
+    <Text style={styles.date}> 
+      {new Date(date).toLocaleString('en-US', { // change date form
+        month: '2-digit',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      })}
+    </Text>
       </View>
     </View>
   );
