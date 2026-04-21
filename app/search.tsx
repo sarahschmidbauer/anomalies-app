@@ -3,8 +3,14 @@ import AppScreen from '../components/appscreen';
 import ScreenHeader from '../components/screenheader';
 import DateRangePicker from '../components/daterangepicker';
 import PrimaryButton from '../components/primarybutton';
+import { useState } from 'react';
+import CalendarPicker from '../components/calenderpicker';
 
 export default function SearchRoute() {
+    const [fromDate, setFromDate] = useState(new Date()) // date from today 
+    const [toDate, setToDate] = useState(new Date())
+    const [showFromPicker, setShowFromPicker] = useState(false)
+    const [showToPicker, setShowToPicker] = useState(false)
   return (
     <AppScreen>
         <ScreenHeader
@@ -13,18 +19,36 @@ export default function SearchRoute() {
             line1Color='#8035ac'
         />
         <View style={styles.container}>
-
         <DateRangePicker
-            onPress={() => {}}
+            onPress={() => setShowFromPicker(true)}
             title='FROM'
-            date='23 Mar 2026'
+            date= {fromDate.toLocaleDateString()}
         />
         <DateRangePicker
-            onPress={() => {}}
+            onPress={() => setShowToPicker(true)}
             title='TO'
-            date='26 Aug 2026'
+            date= {toDate.toLocaleDateString()}
         />
         </View>
+
+        {/* if showFromPicker is true -> show from date picker else do nothing */}
+        {showFromPicker ? (
+        <CalendarPicker
+            value={fromDate}  // currently selected date
+            onClose={() => setShowFromPicker(false)} // calender close 
+            onSelect={(date) => setFromDate(date)} // save picked date
+        />
+        ) : null}
+
+        {/* if showToPicker is true -> show to date picker*/}
+        {showToPicker ? (
+        <CalendarPicker
+            value={toDate}  
+            onClose={() => setShowToPicker(false)}
+            onSelect={(date) => setToDate(date)}
+        />
+        ) : null}
+
         <PrimaryButton
             onPress={() => {}}
             title='Search'
@@ -32,6 +56,7 @@ export default function SearchRoute() {
         />
     </AppScreen>
   );
+  
 }
 
 

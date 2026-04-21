@@ -14,8 +14,8 @@ export default function MyAnomaliesRoute() {
       line2= 'My Anomalies'
       line1Color='#3cad6d'
       />
+    {/* map through anomalies list and render an AnomalyListItem for each anomaly */}
     <ScrollView contentContainerStyle={styles.listcontainer}>
-      // map through anomalies list and render an AnomalyListItem for each anomaly
       {anomalies.map(item => (
       <AnomalyListItem
       key = {item.id}

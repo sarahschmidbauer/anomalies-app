@@ -8,7 +8,6 @@ import * as ImagePicker from 'expo-image-picker';
 import { useAnomaly } from '../context/AnomalyContext';
 
 
-
 export default function NewRoute() {
 
   const [imageUri, setImageUri] = useState<string | null>(null)
@@ -71,11 +70,12 @@ export default function NewRoute() {
     multiline={true}
     />
     
+    {/* tab = function pickImage = open gallery */}
+    {/* if image selected then show the image else show placeholderText */}
     <Text style={styles.textBlock}> IMAGE </Text>
-    <View style={styles.buttonGap}>
-      // tab = function pickImage = open gallery
-      <Pressable onPress={pickImage}> 
-        // if image selected then show the image else show placeholderText
+    <View style={styles.buttonGap}> 
+      <Pressable onPress={pickImage}>
+
         {imageUri ? (
           <Image style={styles.imageBlock} source={{ uri: imageUri }} resizeMode='cover' />
         ) : (
