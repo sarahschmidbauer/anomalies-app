@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View, Image, Pressable, Keyboard} from 'react-native';
 import { useState } from 'react';
-import ScreenHeader from '../components/screenheader';
-import InputField from '../components/inputfield';
-import PrimaryButton from '../components/primarybutton'
-import AppScreen from '../components/appscreen';
+import ScreenHeader from '../../components/screenheader';
+import InputField from '../../components/inputfield';
+import PrimaryButton from '../../components/primarybutton'
+import AppScreen from '../../components/appscreen';
 import * as ImagePicker from 'expo-image-picker';
-import { useAnomaly } from '../context/AnomalyContext';
+import { useAnomaly } from '../../context/AnomalyContext';
 
 
 export default function NewRoute() {

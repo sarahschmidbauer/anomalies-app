@@ -1,13 +1,13 @@
 import { StyleSheet, View, ScrollView } from 'react-native';
-import AppScreen from '../components/appscreen';
-import ScreenHeader from '../components/screenheader';
-import DateRangePicker from '../components/daterangepicker';
-import PrimaryButton from '../components/primarybutton';
+import AppScreen from '../../components/appscreen';
+import ScreenHeader from '../../components/screenheader';
+import DateRangePicker from '../../components/daterangepicker';
+import PrimaryButton from '../../components/primarybutton';
 import { useState } from 'react';
-import CalendarPicker from '../components/calenderpicker';
-import ApodItem from '../components/apoditem';
-import { fetchAPOD } from '../services/apodService';
-import type { ApodData } from '../services/apodService';
+import CalendarPicker from '../../components/calenderpicker';
+import ApodItem from '../../components/apoditem';
+import { fetchAPOD } from '../../services/apodService';
+import type { ApodData } from '../../services/apodService';
 
 
 

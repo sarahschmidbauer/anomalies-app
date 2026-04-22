@@ -1,12 +1,12 @@
 import { StyleSheet, Text, View, Image } from 'react-native';
-import ScreenHeader from '../components/screenheader';
-import AppScreen from '../components/appscreen'
+import ScreenHeader from '../../components/screenheader';
+import AppScreen from '../../components/appscreen'
 
 export default function IndexRoute() {
   return (
     <AppScreen>
         <Image style={styles.imageBlock}
-          source={require('../photos/pexels-cottonbro-7169857.jpg')}
+          source={require('../../photos/pexels-cottonbro-7169857.jpg')}
         />
 
       <View style={styles.copyBlock}>

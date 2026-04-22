@@ -1,8 +1,8 @@
 import { StyleSheet, ScrollView } from 'react-native';
-import ScreenHeader from '../components/screenheader';
-import AppScreen from '../components/appscreen'
-import AnomalyListItem from '../components/anomalylistitem';
-import { useAnomaly } from '../context/AnomalyContext';
+import ScreenHeader from '../../components/screenheader';
+import AppScreen from '../../components/appscreen'
+import AnomalyListItem from '../../components/anomalylistitem';
+import { useAnomaly } from '../../context/AnomalyContext';
 
 export default function MyAnomaliesRoute() {
   const {anomalies} = useAnomaly();
