@@ -26,7 +26,7 @@ export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodD
 
   // 2. check if server responded with an error (404, 500 etc.) -> http error handling
   if (!response.ok) {
-    throw new Error('Sorry! Server error - please try again')
+    throw new Error(`Sorry! Server error (${response.status}) - please try again`)
   }
 
   // 3. convert response to JavaScript objects

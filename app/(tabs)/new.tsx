@@ -13,7 +13,7 @@ export default function NewRoute() {
   const [imageUri, setImageUri] = useState<string | null>(null)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
-  const {addAnomaly} = useAnomaly() 
+  const {addAnomaly} = useAnomaly()
   
 
   // function to open image gallery and set imageUri

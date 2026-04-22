@@ -1,4 +1,4 @@
-import { StyleSheet, View, ScrollView } from 'react-native';
+import { StyleSheet, View, ScrollView, Pressable, Text } from 'react-native';
 import AppScreen from '../../components/appscreen';
 import ScreenHeader from '../../components/screenheader';
 import DateRangePicker from '../../components/daterangepicker';
@@ -7,19 +7,24 @@ import { useState } from 'react';
 import CalendarPicker from '../../components/calenderpicker';
 import ApodItem from '../../components/apoditem';
 import { fetchAPOD } from '../../services/apodService';
-import type { ApodData } from '../../services/apodService';
+import { useRouter } from 'expo-router';
+import { useApod } from '../../context/ApodContext';
 
 
 
 export default function SearchRoute() {
-    const [fromDate, setFromDate] = useState(new Date()) // date from today 
+    const [fromDate, setFromDate] = useState(new Date()) // Initialize with today's date
     const [toDate, setToDate] = useState(new Date())
     const [showFromPicker, setShowFromPicker] = useState(false)
     const [showToPicker, setShowToPicker] = useState(false)
 
-    const [results, setResults] = useState<ApodData[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    // Router for dynamic navigating between screens
+    const router = useRouter();
+    // Access APOD data from global context
+    const { apods, setApods } = useApod();
 
     // Loads APOD data for the selected date range from the NASA API
     async function searchAPOD() {
@@ -34,8 +39,8 @@ export default function SearchRoute() {
             // Fetch APOD data from the NASA API (may throw network or HTTP errors)
             const data = await fetchAPOD(from, to);
 
-            // Save the fetched data to state
-            setResults(data);
+            // Save the fetched data to context (global for all screens)
+            setApods(data);
         } catch (error) {
             // If an error occurs, save the error message to state
             if (error instanceof Error) {
@@ -46,6 +51,7 @@ export default function SearchRoute() {
             setLoading(false);
         }
     }
+
 
   return (
     <AppScreen>
@@ -70,9 +76,9 @@ export default function SearchRoute() {
         {/* if showFromPicker is true -> show from date picker else do nothing */}
         {showFromPicker ? (
         <CalendarPicker
-            value={fromDate}  // currently selected date
-            onClose={() => setShowFromPicker(false)} // calender close 
-            onSelect={(date) => setFromDate(date)} // save picked date
+            value={fromDate}  // The currently selected from-date
+            onClose={() => setShowFromPicker(false)} // Close the calendar picker
+            onSelect={(date) => setFromDate(date)} // Set the selected from-date
         />
         ) : null}
 
@@ -91,15 +97,24 @@ export default function SearchRoute() {
             color= '#8035ac'
         />
 
+        {/* Display error message if present */}
+        {error && (
+        <Text style={styles.error}>{error}</Text>
+        )}
+
         <ScrollView contentContainerStyle={styles.listcontainer}>
-        {results.map(item => (
-        <ApodItem
-            key= {`${item.date}-${item.title}`}
-            date= {item.date}
-            explanation= {item.explanation}
-            title= {item.title}
-            url= {item.url}
-        />
+        {apods.map((item) => (
+            <Pressable
+                key={item.date}
+                onPress={() => router.push(`/apod/${item.date}`)}
+            >
+                <ApodItem
+                    date={item.date}
+                    explanation={item.explanation}
+                    title={item.title}
+                    url={item.url}
+                />
+            </Pressable>
         ))}
         </ScrollView>
     </AppScreen>
@@ -112,8 +127,14 @@ const styles = StyleSheet.create({
     container: {
         flexDirection:'row',
         gap: 160,
-    },
+    },  
     listcontainer: {
         gap: 20,
     },
+    error: {
+        color: '#8035ac',
+        textAlign: 'center', 
+        marginVertical: 10,
+        fontWeight: 700
+    }
 });
