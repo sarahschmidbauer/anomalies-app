@@ -3,7 +3,7 @@ const BASE_URL = 'https://api.nasa.gov/planetary/apod';
 const API_KEY = 'DEMO_KEY';
 
 // type for one APOD result
-export type ApodItem = {
+export type ApodData = {
   date: string;
   explanation: string;
   media_type: string;
@@ -16,7 +16,7 @@ export type ApodItem = {
 // function to fetch APOD images from NASA API
 // asynchrone -> app doesnt stop until answer from nasa server
 // return value: ApodItems between from and to in a list (only with image media type)
-export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodItem[]> {
+export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodData[]> {
     try {
   // 1. send request to NASA
   // fetch = get request -> read data
@@ -34,10 +34,10 @@ export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodI
 
   // 4. ensure the response is always treated as an array 
   // API may return a single object when only one date is requested
-  const items: ApodItem[] = Array.isArray(data) ? data : [data]
+  const items: ApodData[] = Array.isArray(data) ? data : [data]
 
   // 5. filter out videos - only return images
-  return items.filter((item: ApodItem) => item.media_type === 'image')
+  return items.filter((item: ApodData) => item.media_type === 'image')
 
 } catch (error) {
      // Keep original error if its a real Error Object

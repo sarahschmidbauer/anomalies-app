@@ -6,6 +6,9 @@ import PrimaryButton from '../components/primarybutton';
 import { useState } from 'react';
 import CalendarPicker from '../components/calenderpicker';
 import ApodItem from '../components/apoditem';
+import { fetchAPOD } from '../services/apodService';
+import type { ApodData } from '../services/apodService';
+
 
 
 export default function SearchRoute() {
@@ -13,6 +16,36 @@ export default function SearchRoute() {
     const [toDate, setToDate] = useState(new Date())
     const [showFromPicker, setShowFromPicker] = useState(false)
     const [showToPicker, setShowToPicker] = useState(false)
+
+    const [results, setResults] = useState<ApodData[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    // Loads APOD data for the selected date range from the NASA API
+    async function searchAPOD() {
+        // Set loading state and clear previous errors
+        setLoading(true);
+        setError(null);
+        try {
+            // Format dates as YYYY-MM-DD 
+            const from = fromDate.toISOString().split('T')[0];
+            const to = toDate.toISOString().split('T')[0];
+
+            // Fetch APOD data from the NASA API (may throw network or HTTP errors)
+            const data = await fetchAPOD(from, to);
+
+            // Save the fetched data to state
+            setResults(data);
+        } catch (error) {
+            // If an error occurs, save the error message to state
+            if (error instanceof Error) {
+                setError(error.message);
+            }
+        } finally {
+            // Always stop loading, regardless of success or error
+            setLoading(false);
+        }
+    }
 
   return (
     <AppScreen>
@@ -53,18 +86,21 @@ export default function SearchRoute() {
         ) : null}
 
         <PrimaryButton
-            onPress={() => {}}
+            onPress={searchAPOD}
             title='Search'
             color= '#8035ac'
         />
 
         <ScrollView contentContainerStyle={styles.listcontainer}>
+        {results.map(item => (
         <ApodItem
-            date= '2026-04-15'
-            explanation= 'Nope, that is not an alien spaceship landing on the Moon! This is an image of the International Space Station (ISS) as it begins to transit in front of the Moon. The ISS is in low-Earth orbit (LEO) where it wizzes around the Earth every 90 minutes. Orbiting the Earth 16 times per day\t for 25 years, the ISS has photobombed many familiar celestial objects including Venus, Mars, Saturn, and the Sun. Thousands of experiments led by researchers from over one hundred countries have been conducted on the ISS. Growing protein crystals in low gravity was one of the first experiments onboard the ISS and continues to contribute to new medical treatments. ISS astronauts study plant growth, water recycling, human health, and more to support the Artemis missions which will take humans farther than they\u2019ve ever gone before. Next time you are out and about at night, try to  spot the ISS zooming across the sky!'
-            title= 'The ISS Transits the Moon'
-            url= 'https://apod.nasa.gov/apod/image/2604/iss_moon_transit_zoom.jpeg'
+            key= {`${item.date}-${item.title}`}
+            date= {item.date}
+            explanation= {item.explanation}
+            title= {item.title}
+            url= {item.url}
         />
+        ))}
         </ScrollView>
     </AppScreen>
   );
