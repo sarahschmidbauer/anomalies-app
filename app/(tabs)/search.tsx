@@ -103,9 +103,12 @@ export default function SearchRoute() {
         )}
 
         <ScrollView contentContainerStyle={styles.listcontainer}>
+        {/* loop through all APOD items and display them */}
         {apods.map((item) => (
             <Pressable
+                // use the date as a unique key for each item
                 key={item.date}
+                // when the user taps an APOD item, open the detail screen for that date
                 onPress={() => router.push(`/apod/${item.date}`)}
             >
                 <ApodItem

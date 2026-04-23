@@ -12,6 +12,7 @@ export default function ApodDetailScreen() {
 
   // example id: "2026-04-15"
   // use the date directly as unique key
+  // if id is a string -> id = date else ' '
   const date = typeof id === 'string' ? id : '';
   // find the APOD item in context that matches the date
   const apod = apods.find(a => a.date === date);
@@ -36,6 +37,7 @@ export default function ApodDetailScreen() {
       imageUri: apod.url,
       date: apod.date,
     });
+    // after saving the anomaly, navigate back to the previous screen
     router.back();
   }
 
