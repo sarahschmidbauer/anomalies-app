@@ -1,4 +1,5 @@
 import { StyleSheet, Text, Pressable} from 'react-native';
+import { Colors } from '../constants/colors';
 
 type PrimaryButtonProps = {
   onPress: () => void
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
     padding: 16
   },
   title: {
-    color: '#fff',
+    color: Colors.textPrimary,
     fontSize: 16,
     fontWeight: '700',
     fontStyle: 'italic',

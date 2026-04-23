@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View, Image} from 'react-native';
+import { Colors } from '../constants/colors';
 
 type AnomalyListItemProps = {
   name: string,
@@ -41,10 +42,10 @@ export default function AnomalyListItem({
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: 240, 
+    height: 230, 
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#726868'
+    backgroundColor: Colors.backgroundSecondary,
   },
   imageBlock: {
     flex: 2,
@@ -52,22 +53,22 @@ const styles = StyleSheet.create({
   },
   textBlock: {
     flex: 1,
-    gap:4,
+    gap:5,
     margin: 12,
   },
   name: {
-    color: '#f9f7f7',
+    color: Colors.textPrimary,
     fontSize: 20,
     fontWeight: '700',
   },
   description: {
-    color: '#f9f7f7',
+    color: Colors.textPrimary,
     fontSize: 15,
     fontStyle: 'italic',
   },
   date: {
-    color: '#f9f7f7',
-    fontSize: 15,
+    color: Colors.textSecondary,
+    fontSize: 12,
     fontStyle: 'italic',
   }
 });

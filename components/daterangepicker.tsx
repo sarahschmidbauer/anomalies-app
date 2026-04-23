@@ -1,4 +1,5 @@
 import { StyleSheet, Text, Pressable, View} from 'react-native';
+import { Colors } from '../constants/colors';
 
 type DateRangePickerProps = {
   onPress: () => void
@@ -28,15 +29,15 @@ const styles = StyleSheet.create({
         gap: 6,
     },
     box: {
-    backgroundColor: '#2d2626',
-    width: 100,
-    height: 30,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center'
+      backgroundColor: Colors.backgroundSecondary,
+      width: 100,
+      height: 30,
+      borderRadius: 12,
+      justifyContent: 'center',
+      alignItems: 'center'
     },
     text: {
-        color: '#898181',
+        color: Colors.textSecondary,
         fontSize: 12,
         fontWeight: '700'
     },

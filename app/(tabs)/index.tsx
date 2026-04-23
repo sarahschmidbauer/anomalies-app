@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, Image } from 'react-native';
 import ScreenHeader from '../../components/screenheader';
 import AppScreen from '../../components/appscreen'
+import { Colors } from '../../constants/colors';
 
 export default function IndexRoute() {
   return (
@@ -26,24 +27,17 @@ export default function IndexRoute() {
 }
 
 const styles = StyleSheet.create({
-  screenBlock: {
-    flex: 1,
-    backgroundColor: '#0f0f0f',
-    gap: 20,
-    padding: 16,
-    paddingTop: 60,
-  },
   imageBlock: {
     borderRadius: 12,
     width: 360,
     height: 250,
   },
   copyBlock: {
-    marginLeft: 24,
-    gap: 15,
+    marginLeft: 24, // Adds spacing on the left side
+    gap: 13,
   },
   textBlock: {
-    color: '#605656',
+    color: Colors.textSecondary,
     fontSize: 14,
     fontStyle: 'italic',
     maxWidth: 270,

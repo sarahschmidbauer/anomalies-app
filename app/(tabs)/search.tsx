@@ -9,7 +9,7 @@ import ApodItem from '../../components/apoditem';
 import { fetchAPOD } from '../../services/apodService';
 import { useRouter } from 'expo-router';
 import { useApod } from '../../context/ApodContext';
-
+import { Colors } from '../../constants/colors';
 
 
 export default function SearchRoute() {
@@ -58,7 +58,7 @@ export default function SearchRoute() {
         <ScreenHeader
             line1='EXPLORE RECORDS'
             line2='APOD Search'
-            line1Color='#8035ac'
+            line1Color= {Colors.screenSearch}
         />
         <View style={styles.container}>
         <DateRangePicker
@@ -94,7 +94,7 @@ export default function SearchRoute() {
         <PrimaryButton
             onPress={searchAPOD}
             title='Search'
-            color= '#8035ac'
+            color= {Colors.screenSearch}
         />
 
         {/* Display error message if present */}
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
         gap: 20,
     },
     error: {
-        color: '#8035ac',
+        color: Colors.screenSearch,
         textAlign: 'center', 
         marginVertical: 10,
         fontWeight: 700

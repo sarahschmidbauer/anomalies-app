@@ -12,7 +12,7 @@ export default function MyAnomaliesRoute() {
       <ScreenHeader
       line1= 'ASSIGNED TO YOU'
       line2= 'My Anomalies'
-      line1Color='#3cad6d'
+      line1Color='#b617b6'
       />
     {/* map through anomalies list and render an AnomalyListItem for each anomaly */}
     <ScrollView contentContainerStyle={styles.listcontainer}>

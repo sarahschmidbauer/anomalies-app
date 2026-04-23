@@ -1,5 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Entypo, EvilIcons, Ionicons, SimpleLineIcons } from '@expo/vector-icons';
+import { Colors } from '../../constants/colors'; 
+
 
 export default function Layout() {
     return (
@@ -8,15 +10,15 @@ export default function Layout() {
                 headerShown: false,
                 
                 tabBarStyle: {
-                    backgroundColor: '#262323',
+                    backgroundColor: Colors.backgroundSecondary,
                     paddingTop: 8,
                     paddingBottom: 8,
                     borderTopWidth: 0  // removes the top divider
                 },
                 tabBarActiveTintColor: '#000000',
-                tabBarInactiveTintColor: '#696363',
+                tabBarInactiveTintColor: Colors.textSecondary,
                 tabBarLabelPosition: 'below-icon',
-                tabBarActiveBackgroundColor: '#f95b06f1',
+                tabBarActiveBackgroundColor: '#3996a7f1',
             }}
         >
             <Tabs.Screen

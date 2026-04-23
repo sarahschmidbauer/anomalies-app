@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
 // type from one anomaly list item
-type Anomaly = {
+export type Anomaly = {
   id: string,
   name: string,
   description: string,

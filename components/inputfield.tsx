@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, TextInput} from 'react-native';
-
+import { Colors } from '../constants/colors';
 // value: the current text shown inside the input
 // onChangeText: function that runs everytime the user types or edits their input
 
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   box: {
-    backgroundColor: '#2d2626',
+    backgroundColor: Colors.backgroundSecondary,
     width: 360,
     borderRadius: 12,
     padding: 10,
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   base: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#e1d1d1'
+    color: Colors.textPrimary,
   },
   label: {
     fontStyle: 'italic'

@@ -6,7 +6,7 @@ import PrimaryButton from '../../components/primarybutton'
 import AppScreen from '../../components/appscreen';
 import * as ImagePicker from 'expo-image-picker';
 import { useAnomaly } from '../../context/AnomalyContext';
-
+import { Colors } from '../../constants/colors';
 
 export default function NewRoute() {
 
@@ -54,7 +54,7 @@ export default function NewRoute() {
      <ScreenHeader 
       line1='CREATE A REPORT'
       line2='New Anomaly'
-      line1Color='#d59618'
+      line1Color= {Colors.screenNew}
     />
     <InputField
     label= 'NAME'
@@ -88,7 +88,7 @@ export default function NewRoute() {
     <PrimaryButton 
     onPress={handleSave}
     title= 'Save Anomaly'
-    color= '#e06b0b'
+    color= {Colors.screenNew}
     />
 
     </View>
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     fontStyle: 'italic',
-    color: '#e1d1d1'
+    color: Colors.textPrimary,
   },
   imageBlock: {
     borderRadius: 12,
@@ -116,12 +116,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     width: '100%',
     height: 250,
-    backgroundColor: '#2d2626',
+    backgroundColor: Colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   placeholderText: {
-    color: '#898181',
+    color: Colors.textSecondary,
     fontSize: 14,
   },
 });
