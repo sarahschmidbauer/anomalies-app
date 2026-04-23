@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     height: 130, 
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: Colors.apodItemBackground,
+    backgroundColor: Colors.backgroundSecondary,
   },
   imageBlock: {
     flex: 1,

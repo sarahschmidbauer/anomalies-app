@@ -102,8 +102,18 @@ export default function SearchRoute() {
         <Text style={styles.error}>{error}</Text>
         )}
 
+        {/* show loading indicator while fetching */}
+        {loading ? (
+        <Text style={styles.loading}>Loading...</Text>
+        ) : null}
 
         <ScrollView contentContainerStyle={styles.listcontainer}>
+
+        <View style={styles.resultBox}>
+        {/* show how many results */}
+        <Text style={styles.result}>Results: {apods.length}</Text>
+        </View>
+
         {/* loop through all APOD items and display them */}
         {apods.map((item) => (
             <Pressable
@@ -140,5 +150,19 @@ const styles = StyleSheet.create({
         textAlign: 'center', 
         marginVertical: 10,
         fontWeight: 700
+    },
+    loading: {
+        color: Colors.textPrimary,
+        textAlign: 'center', 
+    }, 
+    resultBox: {
+        alignSelf: 'flex-start',
+        backgroundColor: Colors.backgroundSecondary,
+        paddingHorizontal: 16,
+        paddingVertical: 6,
+        borderRadius: 10,
+    },
+    result: {
+        color: Colors.textSecondary,
     }
 });
