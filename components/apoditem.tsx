@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View, Image} from 'react-native';
+import { Colors } from '../constants/colors';
 
 type ApodItemProps = {
   date: string;
@@ -34,10 +35,10 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     width: '100%',
-    height: 120, 
+    height: 130, 
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#726868'
+    backgroundColor: Colors.apodItemBackground,
   },
   imageBlock: {
     flex: 1,
@@ -49,17 +50,17 @@ const styles = StyleSheet.create({
     margin: 6
   },
   title: {
-    color: '#fcfafc',
+    color: Colors.textPrimary,
     fontSize: 15,
     fontWeight: '700'
   },
   explanation: {
-    color: '#c0b1b1',
+    color: Colors.textSecondary,
     fontSize: 12,
     fontStyle: 'italic'
   },
   date: {
-    color: '#c0b1b1',
+    color: Colors.textSecondary,
     fontSize: 12,
     fontStyle: 'italic',
   }

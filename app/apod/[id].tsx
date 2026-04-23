@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Image, Pressable, StyleSheet } from 'react-nati
 import { useApod } from '../../context/ApodContext';
 import { useAnomaly } from '../../context/AnomalyContext';
 import PrimaryButton from '../../components/primarybutton';
+import { Colors } from '../../constants/colors';
 
 export default function ApodDetailScreen() {
   const { id } = useLocalSearchParams();
@@ -16,6 +17,12 @@ export default function ApodDetailScreen() {
   const date = typeof id === 'string' ? id : '';
   // find the APOD item in context that matches the date
   const apod = apods.find(a => a.date === date);
+  
+  // get only the part before "\n\nText:" or "\nText:" or "\n\n\nText:" ...
+  const copyright = apod?.copyright
+  ?.split(/\n+Text:/)[0]  // \n+ means one or more \n
+  .trim();
+
 
   // if no object found
   if (!apod) {
@@ -54,8 +61,8 @@ return (
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Image source={{ uri: apod.url }} style={styles.image} resizeMode="cover" />
         <Text style={styles.title}>{apod.title}</Text>
-        {apod.copyright ? (
-          <Text style={styles.copyright}>© {apod.copyright}</Text>
+        {copyright ? (
+          <Text style={styles.copyright}>© {copyright}</Text>
         ) : null}
         <Text style={styles.explanation}>{apod.explanation}</Text>
       </ScrollView>
@@ -65,7 +72,7 @@ return (
         <PrimaryButton 
             onPress={handleSave}
             title='Save to My Anomalies'
-            color= '#8035ac'>
+            color= {Colors.screenSearch}>
         </PrimaryButton>
       </View>
     </View>
@@ -75,7 +82,7 @@ return (
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#181818',
+    backgroundColor: Colors.backgroundPrimary,
   },
   headerRow: {
     flexDirection: 'row',
@@ -84,20 +91,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 52,
     paddingBottom: 8,
-    backgroundColor: '#181818',
+    backgroundColor: Colors.backgroundPrimary,
   },
   date: {
-    color: '#c0b1b1',
+    color: Colors.textPrimary,
     fontSize: 14,
     fontStyle: 'italic',
   },
   closeButton: {
     padding: 8,
-    backgroundColor: '#2d2626',
+    backgroundColor: Colors.backgroundSecondary,
     borderRadius: 20,
   },
-closeText: {
-    color: '#f9f7f7',
+  closeText: {
+    color: Colors.textPrimary,
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -111,29 +118,33 @@ closeText: {
     borderRadius: 12,
   },
   title: {
-    color: '#fcfafc',
+    color: Colors.textPrimary,
     fontSize: 20,
     fontWeight: '700',
   },
   copyright: {
-    color: '#c0b1b1',
+    color: Colors.textSecondary,
     fontSize: 13,
     fontStyle: 'italic',
   },
   explanation: {
-    color: '#c0b1b1',
+    color: Colors.textPrimary,
     fontSize: 15,
     lineHeight: 22,
   },
   buttonContainer: {
     padding: 16,
     paddingBottom: 32,
-    backgroundColor: '#181818',
+    backgroundColor: Colors.backgroundPrimary,
   },
   errorText: {
-    color: '#f9f7f7',
+    color: Colors.textPrimary,
     fontSize: 16,
     textAlign: 'center',
     marginTop: 100
   },
 });
+
+
+
+
