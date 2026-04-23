@@ -6,6 +6,7 @@ export const Colors = {
 
     screenNew: '#369c62',
     screenSearch: '#8035ac',
+    screenMyAnomalies: '#b617b6',
 
     apodItemBackground: '#726868',
 

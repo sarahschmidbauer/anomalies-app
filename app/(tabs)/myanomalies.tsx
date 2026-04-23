@@ -1,38 +1,56 @@
-import { StyleSheet, ScrollView } from 'react-native';
+import { StyleSheet, ScrollView, Pressable, View, Text } from 'react-native';
 import ScreenHeader from '../../components/screenheader';
 import AppScreen from '../../components/appscreen'
 import AnomalyListItem from '../../components/anomalylistitem';
 import { useAnomaly } from '../../context/AnomalyContext';
+import { Colors } from '../../constants/colors';
 
 export default function MyAnomaliesRoute() {
-  const {anomalies} = useAnomaly();
+  const {anomalies, removeAnomaly} = useAnomaly();
 
   return (
     <AppScreen>
       <ScreenHeader
       line1= 'ASSIGNED TO YOU'
       line2= 'My Anomalies'
-      line1Color='#b617b6'
+      line1Color= {Colors.screenMyAnomalies}
       />
     {/* map through anomalies list and render an AnomalyListItem for each anomaly */}
     <ScrollView contentContainerStyle={styles.listcontainer}>
       {anomalies.map(item => (
-      <AnomalyListItem
-      key = {item.id}
-      name= {item.name}
-      description= {item.description}
-      imageuri = {item.imageUri}
-      date = {item.date}
-    />
+      <View key={item.id}>
+        <AnomalyListItem
+        key = {item.id}
+        name= {item.name}
+        description= {item.description}
+        imageuri = {item.imageUri}
+        date = {item.date}
+      />
+      <Pressable
+        onPress={() => removeAnomaly(item.id)}
+        style={{
+          alignSelf: 'flex-end',
+          backgroundColor: Colors.screenMyAnomalies,
+          paddingHorizontal: 12,
+          paddingVertical: 6,
+          borderRadius: 8,
+          marginTop: 6,
+        }}
+        >
+      <Text style={styles.text}>Remove Anomaly</Text>
+      </Pressable>
+    </View>
       ))}
     </ScrollView>
     </AppScreen>
   );
 }
 
-
 const styles = StyleSheet.create({
     listcontainer: {
         gap: 20,
     },
+    text: {
+      color: Colors.textPrimary,
+    }
   });

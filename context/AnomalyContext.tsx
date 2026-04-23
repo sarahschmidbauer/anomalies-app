@@ -12,12 +12,14 @@ export type Anomaly = {
 type AnomalyContextType = {
   anomalies: Anomaly[]; // define anomalies as list of Anomaly objects
   addAnomaly: (anomaly: Anomaly) => void; // function to add a Anomaly object
+  removeAnomaly: (id: string) => void; // function to remove a Anomaly
 };
 
 // create context with default (empty) values 
 const AnomalyContext = createContext<AnomalyContextType>({
   anomalies: [],
   addAnomaly: () => {},
+  removeAnomaly: () => {}
 });
 
 // Hook to access the AnomalyContext 
@@ -35,10 +37,16 @@ export function AnomalyProvider({ children }: { children: React.ReactNode }) {
     setAnomalies(prev => [...prev, anomaly]);
   }
 
+  // function to remove an anomaly by id
+  function removeAnomaly(id: string) {
+    // keep all anomalies except the one with the given id
+    setAnomalies((prev) => prev.filter(a => a.id !== id));
+  }
+
   return (
     // adding the list to the provider -> acces in all screens
     // all screens are children
-    <AnomalyContext.Provider value={{ anomalies, addAnomaly }}>
+    <AnomalyContext.Provider value={{ anomalies, addAnomaly, removeAnomaly }}>
       {children} 
     </AnomalyContext.Provider>
   );
