@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 
 // type from one apod list item
 type Apod = {
@@ -12,7 +12,7 @@ type Apod = {
 
 type ApodType = {
   apods: Apod[]; // list of Apod objects
-  setApods: (apods: Apod[]) => void; // function to set/replace the list
+  setApods: React.Dispatch<React.SetStateAction<Apod[]>>; // function to set/replace the list
 };
 
 // create context with default (empty) values 

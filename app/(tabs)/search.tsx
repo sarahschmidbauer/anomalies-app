@@ -38,7 +38,7 @@ export default function SearchRoute() {
 
             // Fetch APOD data from the NASA API (may throw network or HTTP errors)
             const data = await fetchAPOD(from, to);
-
+            
             // Save the fetched data to context (global for all screens)
             setApods(data);
         } catch (error) {
@@ -101,6 +101,7 @@ export default function SearchRoute() {
         {error && (
         <Text style={styles.error}>{error}</Text>
         )}
+
 
         <ScrollView contentContainerStyle={styles.listcontainer}>
         {/* loop through all APOD items and display them */}

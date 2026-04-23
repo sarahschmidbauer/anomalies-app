@@ -1,6 +1,7 @@
 // base url for the NASA APOD API 
 const BASE_URL = 'https://api.nasa.gov/planetary/apod';
 const API_KEY = 'DEMO_KEY';
+// 'DEMO_KEY';
 
 // type for one APOD result
 export type ApodData = {
@@ -23,7 +24,6 @@ export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodD
   const response = await fetch(
     `${BASE_URL}?api_key=${API_KEY}&start_date=${fromDate}&end_date=${toDate}`
   );
-
   // 2. check if server responded with an error (404, 500 etc.) -> http error handling
   if (!response.ok) {
     throw new Error(`Sorry! Server error (${response.status}) - please try again`)
