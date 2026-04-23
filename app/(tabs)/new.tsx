@@ -4,10 +4,8 @@ import ScreenHeader from '../../components/screenheader';
 import InputField from '../../components/inputfield';
 import PrimaryButton from '../../components/primarybutton'
 import AppScreen from '../../components/appscreen';
-import * as ImagePicker from 'expo-image-picker';
 import { useAnomaly } from '../../context/AnomalyContext';
 import { Colors } from '../../constants/colors';
-import { Alert } from 'react-native';
 import { useImagePicker } from '../../hooks/useimagepicker';
 
 export default function NewRoute() {
@@ -15,10 +13,8 @@ export default function NewRoute() {
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const {addAnomaly} = useAnomaly()
-
-  const { imageUri, setImageUri, openImageOptions} = useImagePicker();
+  const {imageUri, setImageUri, openImageOptions} = useImagePicker()
   
-
 
   // function to save anomaly to context and then clear screen
   function handleSave() {
@@ -38,9 +34,9 @@ export default function NewRoute() {
     setImageUri(null);
   }
 
-
   return (
-    <Pressable onPress={Keyboard.dismiss} style={{ flex: 1 }}>
+    // dismisses the keyboard when tapping anywhere on the screen
+    <Pressable onPress={Keyboard.dismiss} style={{flex: 1}}>
     <AppScreen>
      <ScreenHeader 
       line1='CREATE A REPORT'
@@ -61,7 +57,7 @@ export default function NewRoute() {
     multiline={true}
     />
     
-    {/* tab = function pickImage = open gallery */}
+    {/* tab = function openImageOptions */}
     {/* if image selected then show the image else show placeholderText */}
     <Text style={styles.textBlock}> IMAGE </Text>
     <View style={styles.buttonGap}> 

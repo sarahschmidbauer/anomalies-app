@@ -1,5 +1,4 @@
 import { StyleSheet, View} from 'react-native';
-import { Colors } from '../constants/colors';
 
 // The children prop allows to insert any content (entire different screens) into the same layout
 

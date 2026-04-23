@@ -32,7 +32,7 @@ export default function SearchRoute() {
         setLoading(true);
         setError(null);
         try {
-            // Format dates as YYYY-MM-DD 
+            // Format dates to YYYY-MM-DD by removing time from ISO string
             const from = fromDate.toISOString().split('T')[0];
             const to = toDate.toISOString().split('T')[0];
 
@@ -64,11 +64,13 @@ export default function SearchRoute() {
         <DateRangePicker
             onPress={() => setShowFromPicker(true)}
             title='FROM'
+            // shows todays date
             date= {fromDate.toLocaleDateString()}
         />
         <DateRangePicker
             onPress={() => setShowToPicker(true)}
             title='TO'
+            // shows todays date
             date= {toDate.toLocaleDateString()}
         />
         </View>

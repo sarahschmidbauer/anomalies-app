@@ -1,5 +1,6 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { StyleSheet, View } from 'react-native';
+import { Colors } from '../constants/colors';
 
 type CalendarPickerProps = {
   value: Date;
@@ -29,7 +30,7 @@ const styles = StyleSheet.create({
         gap: 160,
     },
     calendarContainer: {
-        backgroundColor: '#ffffff',
+        backgroundColor: Colors.backgroundSecondary,
         borderRadius: 12,
         overflow: 'hidden',
   },

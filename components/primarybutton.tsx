@@ -14,11 +14,12 @@ export default function PrimaryButton({
   color
 }: PrimaryButtonProps) {
   return (
+    // Changes button opacity when pressed 
     <Pressable 
       style={({ pressed }) => [
       styles.button, 
       { backgroundColor: color },
-      pressed && { opacity: 0.7 }  // wenn gedrückt -> dunkler
+      pressed && { opacity: 0.7 }  
     ]} 
     onPress={onPress}
     >

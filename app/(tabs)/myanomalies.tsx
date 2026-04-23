@@ -9,9 +9,10 @@ import { Alert } from 'react-native';
 export default function MyAnomaliesRoute() {
   const {anomalies, removeAnomaly} = useAnomaly();
 
+  // show a warning before deleting an anomaly from the list
   const confirmDelete = (id: string, name: string) => {
     Alert.alert(
-      "Deleting anomaly",
+      "Deleting anomaly", 
       `Are you sure you want to delete "${name}" ?`,
       [
         {
@@ -47,14 +48,7 @@ export default function MyAnomaliesRoute() {
       />
       <Pressable
         onPress={() => confirmDelete(item.id, item.name)}
-        style={{
-          alignSelf: 'flex-end',
-          backgroundColor: Colors.screenMyAnomalies,
-          paddingHorizontal: 12,
-          paddingVertical: 6,
-          borderRadius: 8,
-          marginTop: 6,
-        }}
+        style={styles.removeButton}
         >
       <Text style={styles.text}>Remove Anomaly</Text>
       </Pressable>
@@ -71,5 +65,13 @@ const styles = StyleSheet.create({
     },
     text: {
       color: Colors.textPrimary,
+    },
+    removeButton: {
+      alignSelf: 'flex-end',
+      backgroundColor: Colors.screenMyAnomalies,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 8,
+      marginTop: 6,   
     }
   });

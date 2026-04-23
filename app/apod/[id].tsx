@@ -8,6 +8,7 @@ import { Colors } from '../../constants/colors';
 export default function ApodDetailScreen() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
+  
   const { apods } = useApod();
   const { addAnomaly } = useAnomaly();
 
