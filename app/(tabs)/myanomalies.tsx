@@ -4,9 +4,28 @@ import AppScreen from '../../components/appscreen'
 import AnomalyListItem from '../../components/anomalylistitem';
 import { useAnomaly } from '../../context/AnomalyContext';
 import { Colors } from '../../constants/colors';
+import { Alert } from 'react-native';
 
 export default function MyAnomaliesRoute() {
   const {anomalies, removeAnomaly} = useAnomaly();
+
+  const confirmDelete = (id: string, name: string) => {
+    Alert.alert(
+      "Deleting anomaly",
+      `Are you sure you want to delete "${name}" ?`,
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => removeAnomaly(id),
+        },
+      ]
+    );
+  };
 
   return (
     <AppScreen>
@@ -27,7 +46,7 @@ export default function MyAnomaliesRoute() {
         date = {item.date}
       />
       <Pressable
-        onPress={() => removeAnomaly(item.id)}
+        onPress={() => confirmDelete(item.id, item.name)}
         style={{
           alignSelf: 'flex-end',
           backgroundColor: Colors.screenMyAnomalies,
