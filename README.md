@@ -4,9 +4,6 @@ A mobile app built with React Native, Expo and TypeScript. It lets you browse NA
 Astronomy Picture of the Day (APOD) for a date range and keep your own list of
 "anomalies": entries with a name, a description and a photo.
 
-The app was built as a course project in the module *Mobile Anwendungen*
-at Hochschule München (April 2026).
-
 ## Features
 
 - **Home:** start screen with an overview of the app
@@ -18,15 +15,6 @@ at Hochschule München (April 2026).
   camera or the gallery
 - **My anomalies:** list of all saved entries, with a confirmation dialog before deleting
 - **On-device storage:** entries are kept with AsyncStorage, so they survive a restart
-
-## Tech stack
-
-- React Native 0.81, Expo SDK 54, Expo Router (tabs and dynamic routes)
-- TypeScript
-- React Context for shared state (`AnomalyContext`, `ApodContext`)
-- Custom hook for the image picker (`useImagePicker`)
-- AsyncStorage for local persistence
-- NASA APOD API
 
 ## Project structure
 
