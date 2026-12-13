@@ -1,7 +1,7 @@
 // base url for the NASA APOD API 
 const BASE_URL = 'https://api.nasa.gov/planetary/apod';
-const API_KEY = 'DEMO_KEY';
-// 'DEMO_KEY';
+// personal key from .env.local (not committed), falls back to NASA's public demo key
+const API_KEY = process.env.EXPO_PUBLIC_NASA_API_KEY ?? 'DEMO_KEY';
 
 // type for one APOD result
 export type ApodData = {
@@ -31,7 +31,6 @@ export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodD
 
   // 3. convert response to JavaScript objects
   const data = await response.json()
-  console.log('fetchAPOD data:', data); // debug
 
   // 4. ensure the response is always treated as an array 
   // API may return a single object when only one date is requested
@@ -43,7 +42,6 @@ export async function fetchAPOD(fromDate: string, toDate: string): Promise<ApodD
 } catch (error) {
      // Keep original error if its a real Error Object
     if (error instanceof Error) {
-      console.log('fetchAPOD error:', error.message); // debug
       throw error;
 }
     // network error handling (no connection or server is unreachable)
